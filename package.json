@@ -10,10 +10,11 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
-    "lint": "eslint 'src/**/*.{js,jsx,ts,tsx}'",
+    "lint": "eslint 'src/**/*.{js,jsx,ts,tsx}' --max-warnings=0",
     "lint:fix": "eslint 'src/**/*.{js,jsx,ts,tsx}' --fix",
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
+    "tsc:check": "tsc --noEmit",
     "prepare": "husky init"
   },
   "dependencies": {
@@ -63,9 +64,9 @@
     "vite": "^7.2.4"
   },
   "lint-staged": {
-    "src/**/*.{ts,tsx,js,jsx}": [
+    "src/**/*.{js,jsx,ts,tsx}": [
       "npm run lint",
-      "npm run format"
+      "prettier --write"
     ]
   }
 }
